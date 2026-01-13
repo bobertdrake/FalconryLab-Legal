@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Policy - FalconryLab</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            color: #333;
+        }
+        h1 {
+            color: #1a73e8;
+            border-bottom: 3px solid #1a73e8;
+            padding-bottom: 10px;
+        }
+        h2 {
+            color: #2c5aa0;
+            margin-top: 30px;
+        }
+        h3 {
+            color: #4a7fc1;
+            margin-top: 20px;
+        }
+        a {
+            color: #1a73e8;
+            text-decoration: none;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+        .metadata {
+            background-color: #f5f5f5;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 30px;
+        }
+        .metadata p {
+            margin: 5px 0;
+        }
+        ul {
+            padding-left: 25px;
+        }
+        li {
+            margin-bottom: 8px;
+        }
+        .contact {
+            background-color: #e3f2fd;
+            padding: 20px;
+            border-radius: 5px;
+            margin-top: 30px;
+        }
+        .footer {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #ddd;
+            text-align: center;
+            color: #666;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+    <h1>Privacy Policy for FalconryLab</h1>
+
+    <div class="metadata">
+        <p><strong>Effective Date:</strong> January 13, 2026</p>
+        <p><strong>Last Updated:</strong> January 13, 2026</p>
+        <p><strong>Version:</strong> 1.0.0</p>
+    </div>
+
+    <h2>Introduction</h2>
+    <p>Welcome to FalconryLab. This Privacy Policy explains how FalconryLab ("we," "us," or "our") collects, uses, discloses, and safeguards your information when you use our mobile application and services (collectively, the "Service").</p>
+    <p>By using FalconryLab, you agree to the collection and use of information in accordance with this Privacy Policy. If you do not agree with our policies and practices, please do not use our Service.</p>
+
+    <h2>Information We Collect</h2>
+
+    <h3>Account Information</h3>
+    <p>When you create an account, we collect:</p>
+    <ul>
+        <li><strong>Email address</strong> - Used for authentication and account recovery</li>
+        <li><strong>Name</strong> - Used for your profile and social interactions</li>
+        <li><strong>Password</strong> - Stored securely using bcrypt encryption (we never store plain text passwords)</li>
+    </ul>
+
+    <h3>Bird Tracking Data</h3>
+    <p>To provide our core falconry tracking features, we collect:</p>
+    <ul>
+        <li><strong>Bird profiles</strong> - Names, species, age, gender, band numbers, and notes</li>
+        <li><strong>Weight records</strong> - Weight measurements with timestamps and optional notes</li>
+        <li><strong>Training sessions</strong> - Session details, duration, success ratings, and notes</li>
+        <li><strong>Weight management data</strong> - Flying weight, target weight, baseline tracking, feeding logs</li>
+        <li><strong>Photos</strong> - Optional bird profile photos you choose to upload</li>
+    </ul>
+
+    <h3>Social Features</h3>
+    <p>If you use our social features, we collect:</p>
+    <ul>
+        <li><strong>Posts and comments</strong> - Content you create in our community forum</li>
+        <li><strong>Votes</strong> - Your upvotes and downvotes on posts and comments</li>
+        <li><strong>Apprenticeship data</strong> - Information about sponsor/apprentice relationships (if applicable)</li>
+    </ul>
+
+    <h3>Automatically Collected Information</h3>
+    <p>When you use our Service, we automatically collect:</p>
+    <ul>
+        <li><strong>Device information</strong> - Device type, operating system version, unique device identifiers</li>
+        <li><strong>Usage data</strong> - App features you use, time spent in app, crash reports</li>
+        <li><strong>Sync logs</strong> - Timestamps and status of data synchronization between your device and our servers</li>
+    </ul>
+
+    <h2>How We Use Your Information</h2>
+    <p>We use the information we collect to:</p>
+    <ol>
+        <li><strong>Provide and maintain our Service</strong> - Enable bird tracking, weight management, training logs, and social features</li>
+        <li><strong>Sync your data</strong> - Synchronize your data across multiple devices using your account</li>
+        <li><strong>Improve our Service</strong> - Analyze usage patterns to enhance features and user experience</li>
+        <li><strong>Communicate with you</strong> - Send important updates, security alerts, and support messages</li>
+        <li><strong>Ensure security</strong> - Protect against fraud, abuse, and security threats</li>
+        <li><strong>Comply with legal obligations</strong> - Meet legal and regulatory requirements</li>
+    </ol>
+
+    <h2>Data Storage and Security</h2>
+
+    <h3>Security Measures</h3>
+    <p>We implement industry-standard security measures to protect your data:</p>
+    <ul>
+        <li><strong>Encryption in transit</strong> - All data transmitted between your device and our servers uses HTTPS/TLS encryption</li>
+        <li><strong>Password security</strong> - Passwords are hashed using bcrypt with 12 rounds of salting</li>
+        <li><strong>JWT authentication</strong> - Secure token-based authentication with 15-minute expiry</li>
+        <li><strong>Access controls</strong> - Role-based access ensures users can only access their own data</li>
+    </ul>
+
+    <h3>Data Storage Locations</h3>
+    <p>Your data is stored in:</p>
+    <ul>
+        <li><strong>Cloud servers</strong> - Hosted on secure cloud infrastructure (Fly.io platform)</li>
+        <li><strong>PostgreSQL database</strong> - Relational database with automated backups</li>
+        <li><strong>Redis cache</strong> - Temporary session data for performance optimization</li>
+        <li><strong>AWS S3</strong> - Bird photos stored in Amazon Simple Storage Service (US East region)</li>
+        <li><strong>Local device</strong> - Offline-first architecture stores data locally for offline access</li>
+    </ul>
+
+    <h2>Third-Party Services</h2>
+    <p>We use the following third-party services that may process your data:</p>
+
+    <h3>Amazon Web Services (AWS S3)</h3>
+    <ul>
+        <li><strong>Purpose:</strong> Storage of bird profile photos</li>
+        <li><strong>Data shared:</strong> Photos you choose to upload</li>
+        <li><strong>Privacy policy:</strong> <a href="https://aws.amazon.com/privacy/" target="_blank">https://aws.amazon.com/privacy/</a></li>
+    </ul>
+
+    <h3>Fly.io</h3>
+    <ul>
+        <li><strong>Purpose:</strong> Cloud hosting infrastructure</li>
+        <li><strong>Data shared:</strong> All application data stored on our servers</li>
+        <li><strong>Privacy policy:</strong> <a href="https://fly.io/legal/privacy-policy/" target="_blank">https://fly.io/legal/privacy-policy/</a></li>
+    </ul>
+
+    <p><strong>We do not sell or rent your personal information to third parties for marketing purposes.</strong></p>
+
+    <h2>Your Rights and Choices</h2>
+
+    <h3>Access Your Data</h3>
+    <p>You can access all your data within the app at any time. Your bird profiles, weights, training sessions, and social posts are always available in your account.</p>
+
+    <h3>Delete Your Data</h3>
+    <p>You have the right to delete your data:</p>
+    <ul>
+        <li><strong>Individual records</strong> - Delete specific birds, weights, or training sessions using the app's delete functions</li>
+        <li><strong>Account deletion</strong> - Contact us at <a href="mailto:support@falconrylab.com">support@falconrylab.com</a> to request full account deletion</li>
+    </ul>
+    <p>When you delete your account, we will permanently delete all your personal data within 30 days, except where we must retain certain information to comply with legal obligations.</p>
+
+    <h3>Export Your Data</h3>
+    <p>You can export your data:</p>
+    <ul>
+        <li><strong>Weight data</strong> - Use the in-app export feature to download weight records as CSV or PDF</li>
+        <li><strong>Complete data export</strong> - Contact us at <a href="mailto:support@falconrylab.com">support@falconrylab.com</a> to request a full export of your account data</li>
+    </ul>
+
+    <h3>Opt-Out of Communications</h3>
+    <p>You can opt out of non-essential communications by adjusting your notification settings in the app.</p>
+
+    <h2>Children's Privacy</h2>
+    <p>FalconryLab is not intended for children under 13 years of age. We do not knowingly collect personal information from children under 13. If you are a parent or guardian and believe your child has provided us with personal information, please contact us at <a href="mailto:support@falconrylab.com">support@falconrylab.com</a>, and we will delete such information.</p>
+
+    <h2>Data Retention</h2>
+    <p>We retain your data for as long as your account is active or as needed to provide our services. If you delete your account, we will delete your data within 30 days, except:</p>
+    <ul>
+        <li>Data required for legal compliance (e.g., tax records)</li>
+        <li>Aggregated, anonymized data used for analytics (cannot identify you)</li>
+        <li>Backup copies (automatically purged within 90 days)</li>
+    </ul>
+
+    <h2>International Data Transfers</h2>
+    <p>If you are accessing our Service from outside the United States, please be aware that your data may be transferred to, stored, and processed in the United States and other countries where our service providers operate. By using our Service, you consent to such transfers.</p>
+
+    <h2>California Privacy Rights (CCPA)</h2>
+    <p>If you are a California resident, you have additional rights under the California Consumer Privacy Act (CCPA):</p>
+    <ul>
+        <li><strong>Right to know</strong> - Request details about what personal information we collect</li>
+        <li><strong>Right to delete</strong> - Request deletion of your personal information</li>
+        <li><strong>Right to opt-out</strong> - Opt-out of the sale of personal information (note: we do not sell personal information)</li>
+        <li><strong>Right to non-discrimination</strong> - Exercise your rights without discriminatory treatment</li>
+    </ul>
+    <p>To exercise these rights, contact us at <a href="mailto:support@falconrylab.com">support@falconrylab.com</a>.</p>
+
+    <h2>European Privacy Rights (GDPR)</h2>
+    <p>If you are in the European Economic Area (EEA), you have rights under the General Data Protection Regulation (GDPR):</p>
+    <ul>
+        <li><strong>Right of access</strong> - Request a copy of your personal data</li>
+        <li><strong>Right to rectification</strong> - Correct inaccurate data</li>
+        <li><strong>Right to erasure</strong> - Request deletion of your data ("right to be forgotten")</li>
+        <li><strong>Right to restrict processing</strong> - Limit how we use your data</li>
+        <li><strong>Right to data portability</strong> - Receive your data in a portable format</li>
+        <li><strong>Right to object</strong> - Object to certain processing activities</li>
+    </ul>
+    <p>To exercise these rights, contact us at <a href="mailto:support@falconrylab.com">support@falconrylab.com</a>.</p>
+
+    <h2>Changes to This Privacy Policy</h2>
+    <p>We may update this Privacy Policy from time to time to reflect changes in our practices or for legal, operational, or regulatory reasons. We will notify you of any material changes by:</p>
+    <ul>
+        <li>Posting the updated Privacy Policy in the app</li>
+        <li>Updating the "Last Updated" date at the top of this policy</li>
+        <li>Sending an email notification for significant changes (if you have provided an email address)</li>
+    </ul>
+    <p>Your continued use of the Service after changes are posted constitutes your acceptance of the updated Privacy Policy.</p>
+
+    <div class="contact">
+        <h2>Contact Us</h2>
+        <p>If you have questions, concerns, or requests regarding this Privacy Policy or our data practices, please contact us:</p>
+        <p><strong>Email:</strong> <a href="mailto:support@falconrylab.com">support@falconrylab.com</a></p>
+        <p><strong>Response Time:</strong> We aim to respond to all inquiries within 48 hours.</p>
+        <p>For data subject access requests, account deletion requests, or other privacy-related matters, please include:</p>
+        <ul>
+            <li>Your full name</li>
+            <li>Email address associated with your account</li>
+            <li>Detailed description of your request</li>
+        </ul>
+    </div>
+
+    <div class="footer">
+        <p>Thank you for trusting FalconryLab with your falconry tracking needs. We are committed to protecting your privacy and providing a secure, reliable service for the falconry community.</p>
+    </div>
+</body>
+</html>
