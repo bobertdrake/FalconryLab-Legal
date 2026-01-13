@@ -5,248 +5,730 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Privacy Policy - FalconryLab</title>
     <style>
+        /* ========== CSS Reset & Base ========== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            /* Color Palette - Nature/Falconry Theme */
+            --forest-green: #1B4332;
+            --sage-green: #52796F;
+            --warm-earth: #8B6F47;
+            --sky-blue: #457B9D;
+            --cream: #F8F6F4;
+            --rust-orange: #CA6702;
+            --charcoal: #2D3436;
+            --light-sage: #95D5B2;
+            --pale-sky: #E8F4F8;
+            --border-gray: #E0E0E0;
+            --muted-gray: #6C757D;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-            line-height: 1.6;
-            max-width: 800px;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.7;
+            color: var(--charcoal);
+            background-color: var(--cream);
+            font-size: 18px;
+        }
+
+        /* ========== Header ========== */
+        .header {
+            background: linear-gradient(135deg, var(--forest-green) 0%, #2D5F4B 100%);
+            color: white;
+            padding: 1.5rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-content {
+            max-width: 1200px;
             margin: 0 auto;
-            padding: 20px;
-            color: #333;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
         }
-        h1 {
-            color: #1a73e8;
-            border-bottom: 3px solid #1a73e8;
-            padding-bottom: 10px;
+
+        .header h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
         }
-        h2 {
-            color: #2c5aa0;
-            margin-top: 30px;
+
+        .falcon-icon {
+            width: 32px;
+            height: 32px;
+            display: inline-block;
         }
-        h3 {
-            color: #4a7fc1;
-            margin-top: 20px;
+
+        .header-badge {
+            background-color: var(--rust-orange);
+            color: white;
+            padding: 0.4rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.875rem;
+            font-weight: 600;
         }
-        a {
-            color: #1a73e8;
+
+        /* ========== Main Container ========== */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 3rem 20px;
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            gap: 3rem;
+        }
+
+        /* ========== Table of Contents ========== */
+        .toc {
+            position: sticky;
+            top: 120px;
+            align-self: start;
+        }
+
+        .toc h2 {
+            font-size: 0.875rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--sage-green);
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .toc ul {
+            list-style: none;
+        }
+
+        .toc li {
+            margin-bottom: 0.5rem;
+        }
+
+        .toc a {
+            color: var(--muted-gray);
             text-decoration: none;
+            font-size: 0.9rem;
+            display: block;
+            padding: 0.4rem 0;
+            transition: color 0.2s ease, padding-left 0.2s ease;
+            border-left: 2px solid transparent;
+            padding-left: 0.5rem;
         }
-        a:hover {
-            text-decoration: underline;
+
+        .toc a:hover,
+        .toc a.active {
+            color: var(--forest-green);
+            border-left-color: var(--sage-green);
+            padding-left: 1rem;
         }
+
+        /* ========== Content ========== */
+        .content {
+            background: white;
+            padding: 3rem;
+            border-radius: 12px;
+            box-shadow: 0 2px 16px rgba(27, 67, 50, 0.08);
+        }
+
+        .page-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--forest-green);
+            margin-bottom: 1.5rem;
+            letter-spacing: -0.02em;
+            border-bottom: 3px solid var(--sage-green);
+            padding-bottom: 1rem;
+        }
+
         .metadata {
-            background-color: #f5f5f5;
-            padding: 15px;
-            border-radius: 5px;
-            margin-bottom: 30px;
+            background: linear-gradient(to right, var(--pale-sky) 0%, white 100%);
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 3rem;
+            border-left: 4px solid var(--sky-blue);
+            box-shadow: 0 2px 8px rgba(69, 123, 157, 0.1);
         }
+
         .metadata p {
-            margin: 5px 0;
+            margin: 0.5rem 0;
+            font-size: 0.95rem;
+            color: var(--charcoal);
         }
-        ul {
-            padding-left: 25px;
+
+        .metadata strong {
+            color: var(--forest-green);
+            font-weight: 600;
         }
+
+        /* ========== Typography ========== */
+        h2 {
+            font-size: 1.75rem;
+            font-weight: 600;
+            color: var(--forest-green);
+            margin-top: 3rem;
+            margin-bottom: 1rem;
+            letter-spacing: -0.01em;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border-gray);
+        }
+
+        h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--sage-green);
+            margin-top: 2rem;
+            margin-bottom: 0.75rem;
+        }
+
+        p {
+            margin-bottom: 1.25rem;
+        }
+
+        /* ========== Lists ========== */
+        ul, ol {
+            margin-bottom: 1.5rem;
+            padding-left: 1.5rem;
+        }
+
         li {
-            margin-bottom: 8px;
+            margin-bottom: 0.75rem;
+            line-height: 1.7;
         }
+
+        ul li::marker {
+            color: var(--sage-green);
+        }
+
+        ol {
+            counter-reset: item;
+        }
+
+        ol > li {
+            counter-increment: item;
+        }
+
+        strong {
+            color: var(--forest-green);
+            font-weight: 600;
+        }
+
+        /* ========== Links ========== */
+        a {
+            color: var(--sky-blue);
+            text-decoration: none;
+            border-bottom: 1px solid transparent;
+            transition: border-bottom-color 0.2s ease;
+        }
+
+        a:hover {
+            border-bottom-color: var(--sky-blue);
+        }
+
+        a[href^="http"]::after {
+            content: " ↗";
+            font-size: 0.85em;
+            opacity: 0.7;
+        }
+
+        /* ========== Contact Section ========== */
         .contact {
-            background-color: #e3f2fd;
-            padding: 20px;
-            border-radius: 5px;
-            margin-top: 30px;
+            background: linear-gradient(to right, var(--pale-sky) 0%, white 100%);
+            padding: 2rem;
+            border-radius: 8px;
+            margin-top: 3rem;
+            border-left: 4px solid var(--sage-green);
+            box-shadow: 0 2px 8px rgba(82, 121, 111, 0.1);
         }
+
+        .contact h2 {
+            margin-top: 0;
+            padding-top: 0;
+            border-top: none;
+        }
+
+        .contact-info {
+            display: grid;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .contact-item strong {
+            min-width: 150px;
+        }
+
+        /* ========== Footer ========== */
         .footer {
-            margin-top: 40px;
-            padding-top: 20px;
-            border-top: 1px solid #ddd;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border-gray);
             text-align: center;
-            color: #666;
+            color: var(--muted-gray);
             font-style: italic;
+            font-size: 0.95rem;
+        }
+
+        /* ========== Back to Top Button ========== */
+        .back-to-top {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background-color: var(--forest-green);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease, transform 0.2s ease;
+            box-shadow: 0 4px 12px rgba(27, 67, 50, 0.3);
+            z-index: 999;
+            border: none;
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .back-to-top:hover {
+            transform: translateY(-3px);
+            background-color: var(--sage-green);
+        }
+
+        /* ========== Responsive Design ========== */
+        @media (max-width: 968px) {
+            .container {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+                padding: 2rem 20px;
+            }
+
+            .toc {
+                position: static;
+                background: white;
+                padding: 1.5rem;
+                border-radius: 8px;
+                box-shadow: 0 2px 8px rgba(27, 67, 50, 0.08);
+            }
+
+            .content {
+                padding: 2rem 1.5rem;
+            }
+
+            .page-title {
+                font-size: 2rem;
+            }
+
+            h2 {
+                font-size: 1.5rem;
+            }
+        }
+
+        @media (max-width: 640px) {
+            body {
+                font-size: 16px;
+            }
+
+            .header h1 {
+                font-size: 1.25rem;
+            }
+
+            .header-badge {
+                font-size: 0.75rem;
+                padding: 0.3rem 0.6rem;
+            }
+
+            .content {
+                padding: 1.5rem 1rem;
+            }
+
+            .page-title {
+                font-size: 1.75rem;
+            }
+
+            .metadata,
+            .contact {
+                padding: 1rem;
+            }
+
+            .back-to-top {
+                bottom: 1rem;
+                right: 1rem;
+                width: 45px;
+                height: 45px;
+            }
+        }
+
+        /* ========== Print Styles ========== */
+        @media print {
+            .header,
+            .toc,
+            .back-to-top {
+                display: none;
+            }
+
+            .container {
+                grid-template-columns: 1fr;
+                max-width: 100%;
+            }
+
+            .content {
+                box-shadow: none;
+                padding: 0;
+            }
+
+            a {
+                color: var(--charcoal);
+                border-bottom: none;
+            }
+
+            a[href^="http"]::after {
+                content: " (" attr(href) ")";
+            }
+        }
+
+        /* ========== Accessibility ========== */
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            * {
+                transition: none !important;
+            }
+        }
+
+        /* Focus styles for keyboard navigation */
+        a:focus,
+        .back-to-top:focus {
+            outline: 2px solid var(--sky-blue);
+            outline-offset: 2px;
         }
     </style>
 </head>
 <body>
-    <h1>Privacy Policy for FalconryLab</h1>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <h1>
+                <svg class="falcon-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 2L2 7V12C2 16.5 5.5 20.5 10.5 21.5L12 22L13.5 21.5C18.5 20.5 22 16.5 22 12V7L12 2Z" fill="currentColor" opacity="0.9"/>
+                    <path d="M12 6V18M9 9L12 12L15 9" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                FalconryLab Privacy Policy
+            </h1>
+            <span class="header-badge">Updated January 13, 2026</span>
+        </div>
+    </header>
 
-    <div class="metadata">
-        <p><strong>Effective Date:</strong> January 13, 2026</p>
-        <p><strong>Last Updated:</strong> January 13, 2026</p>
-        <p><strong>Version:</strong> 1.0.0</p>
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Table of Contents -->
+        <nav class="toc" aria-label="Table of contents">
+            <h2>Contents</h2>
+            <ul>
+                <li><a href="#introduction">Introduction</a></li>
+                <li><a href="#information-we-collect">Information We Collect</a></li>
+                <li><a href="#how-we-use">How We Use Your Information</a></li>
+                <li><a href="#data-storage">Data Storage & Security</a></li>
+                <li><a href="#third-party">Third-Party Services</a></li>
+                <li><a href="#your-rights">Your Rights & Choices</a></li>
+                <li><a href="#childrens-privacy">Children's Privacy</a></li>
+                <li><a href="#data-retention">Data Retention</a></li>
+                <li><a href="#international">International Transfers</a></li>
+                <li><a href="#ccpa">California Privacy Rights</a></li>
+                <li><a href="#gdpr">European Privacy Rights</a></li>
+                <li><a href="#changes">Changes to This Policy</a></li>
+                <li><a href="#contact">Contact Us</a></li>
+            </ul>
+        </nav>
+
+        <!-- Content -->
+        <main class="content">
+            <h1 class="page-title">Privacy Policy for FalconryLab</h1>
+
+            <div class="metadata">
+                <p><strong>Effective Date:</strong> January 13, 2026</p>
+                <p><strong>Last Updated:</strong> January 13, 2026</p>
+                <p><strong>Version:</strong> 1.0.0</p>
+            </div>
+
+            <section id="introduction">
+                <h2>Introduction</h2>
+                <p>Welcome to FalconryLab. This Privacy Policy explains how FalconryLab ("we," "us," or "our") collects, uses, discloses, and safeguards your information when you use our mobile application and services (collectively, the "Service").</p>
+                <p>By using FalconryLab, you agree to the collection and use of information in accordance with this Privacy Policy. If you do not agree with our policies and practices, please do not use our Service.</p>
+            </section>
+
+            <section id="information-we-collect">
+                <h2>Information We Collect</h2>
+
+                <h3>Account Information</h3>
+                <p>When you create an account, we collect:</p>
+                <ul>
+                    <li><strong>Email address</strong> - Used for authentication and account recovery</li>
+                    <li><strong>Name</strong> - Used for your profile and social interactions</li>
+                    <li><strong>Password</strong> - Stored securely using bcrypt encryption (we never store plain text passwords)</li>
+                </ul>
+
+                <h3>Bird Tracking Data</h3>
+                <p>To provide our core falconry tracking features, we collect:</p>
+                <ul>
+                    <li><strong>Bird profiles</strong> - Names, species, age, gender, band numbers, and notes</li>
+                    <li><strong>Weight records</strong> - Weight measurements with timestamps and optional notes</li>
+                    <li><strong>Training sessions</strong> - Session details, duration, success ratings, and notes</li>
+                    <li><strong>Weight management data</strong> - Flying weight, target weight, baseline tracking, feeding logs</li>
+                    <li><strong>Photos</strong> - Optional bird profile photos you choose to upload</li>
+                </ul>
+
+                <h3>Social Features</h3>
+                <p>If you use our social features, we collect:</p>
+                <ul>
+                    <li><strong>Posts and comments</strong> - Content you create in our community forum</li>
+                    <li><strong>Votes</strong> - Your upvotes and downvotes on posts and comments</li>
+                    <li><strong>Apprenticeship data</strong> - Information about sponsor/apprentice relationships (if applicable)</li>
+                </ul>
+
+                <h3>Automatically Collected Information</h3>
+                <p>When you use our Service, we automatically collect:</p>
+                <ul>
+                    <li><strong>Device information</strong> - Device type, operating system version, unique device identifiers</li>
+                    <li><strong>Usage data</strong> - App features you use, time spent in app, crash reports</li>
+                    <li><strong>Sync logs</strong> - Timestamps and status of data synchronization between your device and our servers</li>
+                </ul>
+            </section>
+
+            <section id="how-we-use">
+                <h2>How We Use Your Information</h2>
+                <p>We use the information we collect to:</p>
+                <ol>
+                    <li><strong>Provide and maintain our Service</strong> - Enable bird tracking, weight management, training logs, and social features</li>
+                    <li><strong>Sync your data</strong> - Synchronize your data across multiple devices using your account</li>
+                    <li><strong>Improve our Service</strong> - Analyze usage patterns to enhance features and user experience</li>
+                    <li><strong>Communicate with you</strong> - Send important updates, security alerts, and support messages</li>
+                    <li><strong>Ensure security</strong> - Protect against fraud, abuse, and security threats</li>
+                    <li><strong>Comply with legal obligations</strong> - Meet legal and regulatory requirements</li>
+                </ol>
+            </section>
+
+            <section id="data-storage">
+                <h2>Data Storage and Security</h2>
+
+                <h3>Security Measures</h3>
+                <p>We implement industry-standard security measures to protect your data:</p>
+                <ul>
+                    <li><strong>Encryption in transit</strong> - All data transmitted between your device and our servers uses HTTPS/TLS encryption</li>
+                    <li><strong>Password security</strong> - Passwords are hashed using bcrypt with 12 rounds of salting</li>
+                    <li><strong>JWT authentication</strong> - Secure token-based authentication with 15-minute expiry</li>
+                    <li><strong>Access controls</strong> - Role-based access ensures users can only access their own data</li>
+                </ul>
+
+                <h3>Data Storage Locations</h3>
+                <p>Your data is stored in:</p>
+                <ul>
+                    <li><strong>Cloud servers</strong> - Hosted on secure cloud infrastructure (Fly.io platform)</li>
+                    <li><strong>PostgreSQL database</strong> - Relational database with automated backups</li>
+                    <li><strong>Redis cache</strong> - Temporary session data for performance optimization</li>
+                    <li><strong>AWS S3</strong> - Bird photos stored in Amazon Simple Storage Service (US East region)</li>
+                    <li><strong>Local device</strong> - Offline-first architecture stores data locally for offline access</li>
+                </ul>
+            </section>
+
+            <section id="third-party">
+                <h2>Third-Party Services</h2>
+                <p>We use the following third-party services that may process your data:</p>
+
+                <h3>Amazon Web Services (AWS S3)</h3>
+                <ul>
+                    <li><strong>Purpose:</strong> Storage of bird profile photos</li>
+                    <li><strong>Data shared:</strong> Photos you choose to upload</li>
+                    <li><strong>Privacy policy:</strong> <a href="https://aws.amazon.com/privacy/" target="_blank" rel="noopener">https://aws.amazon.com/privacy/</a></li>
+                </ul>
+
+                <h3>Fly.io</h3>
+                <ul>
+                    <li><strong>Purpose:</strong> Cloud hosting infrastructure</li>
+                    <li><strong>Data shared:</strong> All application data stored on our servers</li>
+                    <li><strong>Privacy policy:</strong> <a href="https://fly.io/legal/privacy-policy/" target="_blank" rel="noopener">https://fly.io/legal/privacy-policy/</a></li>
+                </ul>
+
+                <p><strong>We do not sell or rent your personal information to third parties for marketing purposes.</strong></p>
+            </section>
+
+            <section id="your-rights">
+                <h2>Your Rights and Choices</h2>
+
+                <h3>Access Your Data</h3>
+                <p>You can access all your data within the app at any time. Your bird profiles, weights, training sessions, and social posts are always available in your account.</p>
+
+                <h3>Delete Your Data</h3>
+                <p>You have the right to delete your data:</p>
+                <ul>
+                    <li><strong>Individual records</strong> - Delete specific birds, weights, or training sessions using the app's delete functions</li>
+                    <li><strong>Account deletion</strong> - Contact us at <a href="mailto:support@falconrylab.com">support@falconrylab.com</a> to request full account deletion</li>
+                </ul>
+                <p>When you delete your account, we will permanently delete all your personal data within 30 days, except where we must retain certain information to comply with legal obligations.</p>
+
+                <h3>Export Your Data</h3>
+                <p>You can export your data:</p>
+                <ul>
+                    <li><strong>Weight data</strong> - Use the in-app export feature to download weight records as CSV or PDF</li>
+                    <li><strong>Complete data export</strong> - Contact us at <a href="mailto:support@falconrylab.com">support@falconrylab.com</a> to request a full export of your account data</li>
+                </ul>
+
+                <h3>Opt-Out of Communications</h3>
+                <p>You can opt out of non-essential communications by adjusting your notification settings in the app.</p>
+            </section>
+
+            <section id="childrens-privacy">
+                <h2>Children's Privacy</h2>
+                <p>FalconryLab is not intended for children under 13 years of age. We do not knowingly collect personal information from children under 13. If you are a parent or guardian and believe your child has provided us with personal information, please contact us at <a href="mailto:support@falconrylab.com">support@falconrylab.com</a>, and we will delete such information.</p>
+            </section>
+
+            <section id="data-retention">
+                <h2>Data Retention</h2>
+                <p>We retain your data for as long as your account is active or as needed to provide our services. If you delete your account, we will delete your data within 30 days, except:</p>
+                <ul>
+                    <li>Data required for legal compliance (e.g., tax records)</li>
+                    <li>Aggregated, anonymized data used for analytics (cannot identify you)</li>
+                    <li>Backup copies (automatically purged within 90 days)</li>
+                </ul>
+            </section>
+
+            <section id="international">
+                <h2>International Data Transfers</h2>
+                <p>If you are accessing our Service from outside the United States, please be aware that your data may be transferred to, stored, and processed in the United States and other countries where our service providers operate. By using our Service, you consent to such transfers.</p>
+            </section>
+
+            <section id="ccpa">
+                <h2>California Privacy Rights (CCPA)</h2>
+                <p>If you are a California resident, you have additional rights under the California Consumer Privacy Act (CCPA):</p>
+                <ul>
+                    <li><strong>Right to know</strong> - Request details about what personal information we collect</li>
+                    <li><strong>Right to delete</strong> - Request deletion of your personal information</li>
+                    <li><strong>Right to opt-out</strong> - Opt-out of the sale of personal information (note: we do not sell personal information)</li>
+                    <li><strong>Right to non-discrimination</strong> - Exercise your rights without discriminatory treatment</li>
+                </ul>
+                <p>To exercise these rights, contact us at <a href="mailto:support@falconrylab.com">support@falconrylab.com</a>.</p>
+            </section>
+
+            <section id="gdpr">
+                <h2>European Privacy Rights (GDPR)</h2>
+                <p>If you are in the European Economic Area (EEA), you have rights under the General Data Protection Regulation (GDPR):</p>
+                <ul>
+                    <li><strong>Right of access</strong> - Request a copy of your personal data</li>
+                    <li><strong>Right to rectification</strong> - Correct inaccurate data</li>
+                    <li><strong>Right to erasure</strong> - Request deletion of your data ("right to be forgotten")</li>
+                    <li><strong>Right to restrict processing</strong> - Limit how we use your data</li>
+                    <li><strong>Right to data portability</strong> - Receive your data in a portable format</li>
+                    <li><strong>Right to object</strong> - Object to certain processing activities</li>
+                </ul>
+                <p>To exercise these rights, contact us at <a href="mailto:support@falconrylab.com">support@falconrylab.com</a>.</p>
+            </section>
+
+            <section id="changes">
+                <h2>Changes to This Privacy Policy</h2>
+                <p>We may update this Privacy Policy from time to time to reflect changes in our practices or for legal, operational, or regulatory reasons. We will notify you of any material changes by:</p>
+                <ul>
+                    <li>Posting the updated Privacy Policy in the app</li>
+                    <li>Updating the "Last Updated" date at the top of this policy</li>
+                    <li>Sending an email notification for significant changes (if you have provided an email address)</li>
+                </ul>
+                <p>Your continued use of the Service after changes are posted constitutes your acceptance of the updated Privacy Policy.</p>
+            </section>
+
+            <section id="contact" class="contact">
+                <h2>Contact Us</h2>
+                <p>If you have questions, concerns, or requests regarding this Privacy Policy or our data practices, please contact us:</p>
+
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <strong>Email:</strong>
+                        <a href="mailto:support@falconrylab.com">support@falconrylab.com</a>
+                    </div>
+                    <div class="contact-item">
+                        <strong>Response Time:</strong>
+                        <span>Within 48 hours</span>
+                    </div>
+                </div>
+
+                <p style="margin-top: 1.5rem;">For data subject access requests, account deletion requests, or other privacy-related matters, please include:</p>
+                <ul>
+                    <li>Your full name</li>
+                    <li>Email address associated with your account</li>
+                    <li>Detailed description of your request</li>
+                </ul>
+            </section>
+
+            <div class="footer">
+                <p>Thank you for trusting FalconryLab with your falconry tracking needs. We are committed to protecting your privacy and providing a secure, reliable service for the falconry community.</p>
+            </div>
+        </main>
     </div>
 
-    <h2>Introduction</h2>
-    <p>Welcome to FalconryLab. This Privacy Policy explains how FalconryLab ("we," "us," or "our") collects, uses, discloses, and safeguards your information when you use our mobile application and services (collectively, the "Service").</p>
-    <p>By using FalconryLab, you agree to the collection and use of information in accordance with this Privacy Policy. If you do not agree with our policies and practices, please do not use our Service.</p>
+    <!-- Back to Top Button -->
+    <button class="back-to-top" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" aria-label="Back to top">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="18 15 12 9 6 15"></polyline>
+        </svg>
+    </button>
 
-    <h2>Information We Collect</h2>
+    <script>
+        // Show/hide back to top button
+        window.addEventListener('scroll', function() {
+            const backToTop = document.querySelector('.back-to-top');
+            if (window.pageYOffset > 300) {
+                backToTop.classList.add('visible');
+            } else {
+                backToTop.classList.remove('visible');
+            }
+        });
 
-    <h3>Account Information</h3>
-    <p>When you create an account, we collect:</p>
-    <ul>
-        <li><strong>Email address</strong> - Used for authentication and account recovery</li>
-        <li><strong>Name</strong> - Used for your profile and social interactions</li>
-        <li><strong>Password</strong> - Stored securely using bcrypt encryption (we never store plain text passwords)</li>
-    </ul>
+        // Highlight active TOC link on scroll
+        const sections = document.querySelectorAll('section[id]');
+        const tocLinks = document.querySelectorAll('.toc a');
 
-    <h3>Bird Tracking Data</h3>
-    <p>To provide our core falconry tracking features, we collect:</p>
-    <ul>
-        <li><strong>Bird profiles</strong> - Names, species, age, gender, band numbers, and notes</li>
-        <li><strong>Weight records</strong> - Weight measurements with timestamps and optional notes</li>
-        <li><strong>Training sessions</strong> - Session details, duration, success ratings, and notes</li>
-        <li><strong>Weight management data</strong> - Flying weight, target weight, baseline tracking, feeding logs</li>
-        <li><strong>Photos</strong> - Optional bird profile photos you choose to upload</li>
-    </ul>
+        window.addEventListener('scroll', function() {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (window.pageYOffset >= sectionTop - 200) {
+                    current = section.getAttribute('id');
+                }
+            });
 
-    <h3>Social Features</h3>
-    <p>If you use our social features, we collect:</p>
-    <ul>
-        <li><strong>Posts and comments</strong> - Content you create in our community forum</li>
-        <li><strong>Votes</strong> - Your upvotes and downvotes on posts and comments</li>
-        <li><strong>Apprenticeship data</strong> - Information about sponsor/apprentice relationships (if applicable)</li>
-    </ul>
-
-    <h3>Automatically Collected Information</h3>
-    <p>When you use our Service, we automatically collect:</p>
-    <ul>
-        <li><strong>Device information</strong> - Device type, operating system version, unique device identifiers</li>
-        <li><strong>Usage data</strong> - App features you use, time spent in app, crash reports</li>
-        <li><strong>Sync logs</strong> - Timestamps and status of data synchronization between your device and our servers</li>
-    </ul>
-
-    <h2>How We Use Your Information</h2>
-    <p>We use the information we collect to:</p>
-    <ol>
-        <li><strong>Provide and maintain our Service</strong> - Enable bird tracking, weight management, training logs, and social features</li>
-        <li><strong>Sync your data</strong> - Synchronize your data across multiple devices using your account</li>
-        <li><strong>Improve our Service</strong> - Analyze usage patterns to enhance features and user experience</li>
-        <li><strong>Communicate with you</strong> - Send important updates, security alerts, and support messages</li>
-        <li><strong>Ensure security</strong> - Protect against fraud, abuse, and security threats</li>
-        <li><strong>Comply with legal obligations</strong> - Meet legal and regulatory requirements</li>
-    </ol>
-
-    <h2>Data Storage and Security</h2>
-
-    <h3>Security Measures</h3>
-    <p>We implement industry-standard security measures to protect your data:</p>
-    <ul>
-        <li><strong>Encryption in transit</strong> - All data transmitted between your device and our servers uses HTTPS/TLS encryption</li>
-        <li><strong>Password security</strong> - Passwords are hashed using bcrypt with 12 rounds of salting</li>
-        <li><strong>JWT authentication</strong> - Secure token-based authentication with 15-minute expiry</li>
-        <li><strong>Access controls</strong> - Role-based access ensures users can only access their own data</li>
-    </ul>
-
-    <h3>Data Storage Locations</h3>
-    <p>Your data is stored in:</p>
-    <ul>
-        <li><strong>Cloud servers</strong> - Hosted on secure cloud infrastructure (Fly.io platform)</li>
-        <li><strong>PostgreSQL database</strong> - Relational database with automated backups</li>
-        <li><strong>Redis cache</strong> - Temporary session data for performance optimization</li>
-        <li><strong>AWS S3</strong> - Bird photos stored in Amazon Simple Storage Service (US East region)</li>
-        <li><strong>Local device</strong> - Offline-first architecture stores data locally for offline access</li>
-    </ul>
-
-    <h2>Third-Party Services</h2>
-    <p>We use the following third-party services that may process your data:</p>
-
-    <h3>Amazon Web Services (AWS S3)</h3>
-    <ul>
-        <li><strong>Purpose:</strong> Storage of bird profile photos</li>
-        <li><strong>Data shared:</strong> Photos you choose to upload</li>
-        <li><strong>Privacy policy:</strong> <a href="https://aws.amazon.com/privacy/" target="_blank">https://aws.amazon.com/privacy/</a></li>
-    </ul>
-
-    <h3>Fly.io</h3>
-    <ul>
-        <li><strong>Purpose:</strong> Cloud hosting infrastructure</li>
-        <li><strong>Data shared:</strong> All application data stored on our servers</li>
-        <li><strong>Privacy policy:</strong> <a href="https://fly.io/legal/privacy-policy/" target="_blank">https://fly.io/legal/privacy-policy/</a></li>
-    </ul>
-
-    <p><strong>We do not sell or rent your personal information to third parties for marketing purposes.</strong></p>
-
-    <h2>Your Rights and Choices</h2>
-
-    <h3>Access Your Data</h3>
-    <p>You can access all your data within the app at any time. Your bird profiles, weights, training sessions, and social posts are always available in your account.</p>
-
-    <h3>Delete Your Data</h3>
-    <p>You have the right to delete your data:</p>
-    <ul>
-        <li><strong>Individual records</strong> - Delete specific birds, weights, or training sessions using the app's delete functions</li>
-        <li><strong>Account deletion</strong> - Contact us at <a href="mailto:support@falconrylab.com">support@falconrylab.com</a> to request full account deletion</li>
-    </ul>
-    <p>When you delete your account, we will permanently delete all your personal data within 30 days, except where we must retain certain information to comply with legal obligations.</p>
-
-    <h3>Export Your Data</h3>
-    <p>You can export your data:</p>
-    <ul>
-        <li><strong>Weight data</strong> - Use the in-app export feature to download weight records as CSV or PDF</li>
-        <li><strong>Complete data export</strong> - Contact us at <a href="mailto:support@falconrylab.com">support@falconrylab.com</a> to request a full export of your account data</li>
-    </ul>
-
-    <h3>Opt-Out of Communications</h3>
-    <p>You can opt out of non-essential communications by adjusting your notification settings in the app.</p>
-
-    <h2>Children's Privacy</h2>
-    <p>FalconryLab is not intended for children under 13 years of age. We do not knowingly collect personal information from children under 13. If you are a parent or guardian and believe your child has provided us with personal information, please contact us at <a href="mailto:support@falconrylab.com">support@falconrylab.com</a>, and we will delete such information.</p>
-
-    <h2>Data Retention</h2>
-    <p>We retain your data for as long as your account is active or as needed to provide our services. If you delete your account, we will delete your data within 30 days, except:</p>
-    <ul>
-        <li>Data required for legal compliance (e.g., tax records)</li>
-        <li>Aggregated, anonymized data used for analytics (cannot identify you)</li>
-        <li>Backup copies (automatically purged within 90 days)</li>
-    </ul>
-
-    <h2>International Data Transfers</h2>
-    <p>If you are accessing our Service from outside the United States, please be aware that your data may be transferred to, stored, and processed in the United States and other countries where our service providers operate. By using our Service, you consent to such transfers.</p>
-
-    <h2>California Privacy Rights (CCPA)</h2>
-    <p>If you are a California resident, you have additional rights under the California Consumer Privacy Act (CCPA):</p>
-    <ul>
-        <li><strong>Right to know</strong> - Request details about what personal information we collect</li>
-        <li><strong>Right to delete</strong> - Request deletion of your personal information</li>
-        <li><strong>Right to opt-out</strong> - Opt-out of the sale of personal information (note: we do not sell personal information)</li>
-        <li><strong>Right to non-discrimination</strong> - Exercise your rights without discriminatory treatment</li>
-    </ul>
-    <p>To exercise these rights, contact us at <a href="mailto:support@falconrylab.com">support@falconrylab.com</a>.</p>
-
-    <h2>European Privacy Rights (GDPR)</h2>
-    <p>If you are in the European Economic Area (EEA), you have rights under the General Data Protection Regulation (GDPR):</p>
-    <ul>
-        <li><strong>Right of access</strong> - Request a copy of your personal data</li>
-        <li><strong>Right to rectification</strong> - Correct inaccurate data</li>
-        <li><strong>Right to erasure</strong> - Request deletion of your data ("right to be forgotten")</li>
-        <li><strong>Right to restrict processing</strong> - Limit how we use your data</li>
-        <li><strong>Right to data portability</strong> - Receive your data in a portable format</li>
-        <li><strong>Right to object</strong> - Object to certain processing activities</li>
-    </ul>
-    <p>To exercise these rights, contact us at <a href="mailto:support@falconrylab.com">support@falconrylab.com</a>.</p>
-
-    <h2>Changes to This Privacy Policy</h2>
-    <p>We may update this Privacy Policy from time to time to reflect changes in our practices or for legal, operational, or regulatory reasons. We will notify you of any material changes by:</p>
-    <ul>
-        <li>Posting the updated Privacy Policy in the app</li>
-        <li>Updating the "Last Updated" date at the top of this policy</li>
-        <li>Sending an email notification for significant changes (if you have provided an email address)</li>
-    </ul>
-    <p>Your continued use of the Service after changes are posted constitutes your acceptance of the updated Privacy Policy.</p>
-
-    <div class="contact">
-        <h2>Contact Us</h2>
-        <p>If you have questions, concerns, or requests regarding this Privacy Policy or our data practices, please contact us:</p>
-        <p><strong>Email:</strong> <a href="mailto:support@falconrylab.com">support@falconrylab.com</a></p>
-        <p><strong>Response Time:</strong> We aim to respond to all inquiries within 48 hours.</p>
-        <p>For data subject access requests, account deletion requests, or other privacy-related matters, please include:</p>
-        <ul>
-            <li>Your full name</li>
-            <li>Email address associated with your account</li>
-            <li>Detailed description of your request</li>
-        </ul>
-    </div>
-
-    <div class="footer">
-        <p>Thank you for trusting FalconryLab with your falconry tracking needs. We are committed to protecting your privacy and providing a secure, reliable service for the falconry community.</p>
-    </div>
+            tocLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === '#' + current) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
 </body>
 </html>
